@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hẹn Lịch Khám Bệnh</title>
+    <meta name="description" content="Trang web đặt lịch khám bệnh trực tuyến nhanh chóng và tiện lợi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="hero">
+        <div class="hero-content">
+            <button id="openModalBtn" class="btn btn-primary">
+                Hẹn Lịch Khám Ngay
+            </button>
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-container">
+            <form id="appointmentForm">
+                <div class="modal-header">
+                    <h2>Thêm lịch hẹn</h2>
+                    <button type="button" id="closeModalBtn" class="close-btn" aria-label="Đóng">&times;</button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="section-title">Thông tin người bệnh</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Họ và tên <span class="required">*</span></label>
+                            <input type="text" id="patientName" required placeholder="Nhập họ và tên">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhoneNo">Số điện thoại <span class="required">*</span></label>
+                            <input type="tel" id="patientPhoneNo" required pattern="^0[0-9]{8,10}$"
+                                placeholder="Nhập số điện thoại"
+                                title="Số điện thoại phải bắt đầu bằng số 0 và có từ 9 đến 11 chữ số">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientDOB">Ngày sinh <span class="required">*</span></label>
+                            <input type="date" id="patientDOB" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Giới tính <span class="required">*</span></label>
+                            <div style="display: flex; gap: 1.5rem; align-items: center; height: 34px;">
+                                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                                    <input type="radio" name="patientGender" value="true" checked required
+                                        style="width: auto;">
+                                    Nam
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                                    <input type="radio" name="patientGender" value="false" style="width: auto;"> Nữ
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ProvinceId">Tỉnh/Thành phố</label>
+                            <select id="ProvinceId">
+                                <option value="" disabled selected>Đang tải...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Địa chỉ chi tiết</label>
+                            <input type="text" id="address" placeholder="Số nhà, đường,...">
+                        </div>
+                    </div>
+
+                    <div class="section-title mt-4">Thông tin dịch vụ</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="dateAppointment">Ngày khám <span class="required">*</span></label>
+                            <input type="date" id="dateAppointment" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeAppointment">Giờ khám <span class="required">*</span></label>
+                            <input type="time" id="timeAppointment" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="note">Dịch vụ khám</label>
+                            <select id="note">
+                                <option value="Khám theo yêu cầu">Khám theo yêu cầu</option>
+                                <option value="Khám tổng quát">Khám tổng quát</option>
+                                <option value="Khám chuyên khoa">Khám chuyên khoa</option>
+                                <option value="Khám BHYT">Khám BHYT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorId">Bác sĩ khám</label>
+                            <select id="doctorId">
+                                <option value="vuvanhoe">BS Vũ Văn Hòe</option>
+                                <option value="phucbth">BS Bùi Thị Hạnh Phúc</option>
+                                <option value="nguyenvana">BS Nguyễn Văn A</option>
+                                <option value="tranvanb">BS Trần Văn B</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid mt-4">
+                        <div class="form-group">
+                            <label for="customerRequest">Yêu cầu của khách hàng</label>
+                            <textarea id="customerRequest" rows="2"
+                                placeholder="Nhập yêu cầu của khách hàng..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="request">Nội dung yêu cầu</label>
+                            <textarea id="request" rows="2"
+                                placeholder="Nhập triệu chứng, yêu cầu chi tiết của bạn..."></textarea>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Hủy</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Gửi lịch hẹn</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <svg id="toastIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Icon will be injected by JS -->
+        </svg>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
