@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
             patientName: document.getElementById('patientName').value,
             patientPhoneNo: phoneInput.value,
             patientGender: (document.querySelector('input[name="patientGender"]:checked')?.value === 'true'),
-            address: document.getElementById('address').value || null,
+            address: document.getElementById('address').value.trim(),
             patientDOB: document.getElementById('patientDOB').value,
             dateAppointment: document.getElementById('dateAppointment').value,
             hourAppointment: hourAppointment,
